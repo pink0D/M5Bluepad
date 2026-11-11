@@ -7,8 +7,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _DEEP_SLEEP_H_
-#define _DEEP_SLEEP_H_
+#pragma once
 
 #include <Arduino.h>
 
@@ -17,7 +16,7 @@ namespace bluepadhub {
     class DeepSleep {
 
         public:
-            DeepSleep() {};    
+            DeepSleep() = default;    
 
             void begin(bool setBluepadHubDeepSleep = true);
             void startDeepSleep();
@@ -31,5 +30,3 @@ namespace bluepadhub {
     };
 
 }
-
-#endif

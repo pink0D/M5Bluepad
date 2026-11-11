@@ -72,9 +72,9 @@ class : public bluepadhub::Profile {
     // max duty can be also specified to limit motor power
     HDriverBaseExt.setLimits(0.25, 1.0);
 
-    // limit max motor acceleration so full power is reached smoothly in 500ms even when throttle is fully pressed
+    // limit max motor acceleration so full power is reached smoothly in 250ms even when throttle is fully pressed
     // this helps to reduce HDriver max current so it does not get into fault state immediately
-    HDriverBaseExt.setAccelerationTime(500);
+    HDriverBaseExt.setAccelerationTime(250);
 
     // uncomment to enable debug output for voltage monitor  
     // HDriverBaseExt.printVoltage(true);
@@ -86,8 +86,8 @@ class : public bluepadhub::Profile {
     // GroveServo.setServoPulseRange(500, 2500);  
 
     // limit servo rotation to 75 degrees (pulse range is calculated internally)
-    GroveServo.setServoMaxAngle(75);
-
+    // zero-position can be also adjusted:  setServoAngles(-15, 75) will move servo in -90..+60 range
+    GroveServo.setServoAngles(0, 75);
     GroveServo.begin();
   };
 
@@ -161,7 +161,7 @@ class : public bluepadhub::Profile {
     // send telegram notification that the controller is still powered on using battery
     Serial.println("Sending telegram notification");
 
-    bluepadhub::TelegramBot bot;
+    bluepadhub::web::TelegramBot bot;
 
     // check the TestTelegramBot example and test your bot without waiting for deep sleep timer
     bot.setWiFiSSID("WIFI_SSID");

@@ -7,15 +7,14 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _OUTPUT_FILTER_H_
-#define _OUTPUT_FILTER_H_
+#pragma once
 
 namespace bluepadhub {
 
   class OutputFilter {
 
       public:
-          OutputFilter() {};    
+          OutputFilter() = default;    
 
           void setAntiJitter(float _antiJitter);
           void setAccelerationTime(int millis);
@@ -45,5 +44,3 @@ namespace bluepadhub {
   };  
 
 }
-
-#endif

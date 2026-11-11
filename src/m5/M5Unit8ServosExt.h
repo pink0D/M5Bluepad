@@ -7,15 +7,14 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _M5_UNIT_8SERVOS_EXT_H_
-#define _M5_UNIT_8SERVOS_EXT_H_
+#pragma once
 
 #include "MultiServoUnit.h"
 #include "M5Unit8Servos.h"
 
 class M5Unit8ServosExt : public M5Unit8Servos, public bluepadhub::MultiServoUnit<8> {
   public:
-    M5Unit8ServosExt() {};
+    M5Unit8ServosExt() = default;
 
     bool begin(TwoWire *wire = &Wire1, uint8_t sda = 26, uint8_t scl = 32,
                uint8_t addr = M5_UNIT_8SERVO_DEFAULT_ADDR) {
@@ -46,5 +45,3 @@ class M5Unit8ServosExt : public M5Unit8Servos, public bluepadhub::MultiServoUnit
     bool setPinMode = true;
     
 };
-
-#endif

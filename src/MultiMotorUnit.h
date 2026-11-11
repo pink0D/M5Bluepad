@@ -7,15 +7,23 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _MULTI_MOTOR_UNIT_H_
-#define _MULTI_MOTOR_UNIT_H_
+#pragma once
 
 #include "GenericMotor.h"
 
 namespace bluepadhub {
 
+    class IMultiMotorUnit {
+        public:
+            virtual ~IMultiMotorUnit() = default;
+            
+            virtual int getMotorCount() = 0;
+            virtual GenericMotor* getMotor(int channel) = 0;
+            virtual void stopMotors() = 0;
+    };
+
     template <int numMotors, class MotorClass = GenericMotor>
-    class MultiMotorUnit : private GenericMotorController {
+    class MultiMotorUnit : public IMultiMotorUnit, private GenericMotorController {
 
         public:
             MultiMotorUnit() {  
@@ -26,6 +34,8 @@ namespace bluepadhub {
 
                 dummyMotor.setController(nullptr, -1); 
             };
+
+            virtual ~MultiMotorUnit() = default;
 
             virtual void stopMotors() {
                 for (int i=0; i<numMotors; i++) {
@@ -63,11 +73,17 @@ namespace bluepadhub {
                 motor(channel)->brake();
             };
 
+            virtual int getMotorCount() {
+                return numMotors;
+            };
+
+            virtual GenericMotor* getMotor(int channel) {
+                return motor(channel);
+            };
+
         private:
             MotorClass motors[numMotors];
             MotorClass dummyMotor;
     };
 
 }
-
-#endif

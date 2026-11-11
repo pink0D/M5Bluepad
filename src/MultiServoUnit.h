@@ -7,15 +7,23 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _MULTI_SERVO_UNIT_H_
-#define _MULTI_SERVO_UNIT_H_
+#pragma once
 
 #include "GenericServo.h"
 
 namespace bluepadhub {
 
+    class IMultiServoUnit {
+        public:
+            virtual ~IMultiServoUnit() = default;
+
+            virtual int getServoCount() = 0;
+            virtual GenericServo* getServo(int channel) = 0;
+            virtual void stopServos() = 0;
+    };
+
     template <int numServos, class ServoClass = GenericServo>
-    class MultiServoUnit : private GenericServoController {
+    class MultiServoUnit : public IMultiServoUnit, private GenericServoController {
 
         public:
             MultiServoUnit() {
@@ -26,6 +34,8 @@ namespace bluepadhub {
 
                 dummyServo.setController(nullptr, -1);            
             };
+
+            virtual ~MultiServoUnit() = default;
 
             virtual void stopServos() {
                 for (int i=0; i<numServos; i++) {
@@ -55,8 +65,20 @@ namespace bluepadhub {
                 servo(channel)->setServoMaxAngle(angle_max);
             };
 
+            void setServoAngles(uint8_t channel, int16_t angle_zero, uint16_t angle_max) {
+                servo(channel)->setServoAngles(angle_zero, angle_max);
+            };
+
             void updateServo(uint8_t channel, float normalized_position) {
                 servo(channel)->updateServo(normalized_position);
+            };
+
+            virtual int getServoCount() {
+                return numServos;
+            };
+
+            virtual GenericServo* getServo(int channel) {
+                return servo(channel);
             };
 
         private:        
@@ -65,5 +87,3 @@ namespace bluepadhub {
     };
 
 }
-
-#endif

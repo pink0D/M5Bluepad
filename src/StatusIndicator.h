@@ -7,17 +7,16 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _STATUS_INDICATOR_H_
-#define _STATUS_INDICATOR_H_
+#pragma once
 
 namespace bluepadhub {
 
   class StatusIndicator {
     public:
-      StatusIndicator() {};
+      StatusIndicator() = default;
 
       enum class StatusPattern {None, Idle, Pairing, Charging, Connected, Error, Warning, PowerOff};
-      enum class EventPattern {None, Reset, Success, Error, Warning, Info, Select};
+      enum class EventPattern {None, Reset, Success, Error, Warning, Info, Select, WiFi_STA, WiFi_AP};
 
       virtual void begin(bool setBluepadHubStatusIndicator = true);
 
@@ -98,5 +97,3 @@ namespace bluepadhub {
   };  
 
 }
-
-#endif
