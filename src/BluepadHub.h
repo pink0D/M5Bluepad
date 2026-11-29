@@ -7,8 +7,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _BLUEPAD_HUB_H_
-#define _BLUEPAD_HUB_H_
+#pragma once
 
 #define TASK_STACK_SIZE 8*1024
 #define TASK_DEFAULT_DELAY_MILLIS 50
@@ -21,6 +20,7 @@
 
 #include "ConfigProfile.h"
 #include "StatusIndicator.h"
+#include "MultiFunctionButton.h"
 #include "OutputFilter.h"
 #include "DeepSleep.h"
 #include "ServoPWM.h"
@@ -30,7 +30,7 @@ namespace bluepadhub {
   class BluepadHub {
     public:
 
-      BluepadHub() {};
+      BluepadHub() = default;
 
       void setStatusIndicator(StatusIndicator* _statusIndicator) {
         statusIndicator = _statusIndicator;
@@ -38,6 +38,14 @@ namespace bluepadhub {
 
       StatusIndicator* getStatusIndicator() {
         return statusIndicator;
+      };
+
+      void setMultiFunctionButton(MultiFunctionButton* _button) {
+        button = _button;
+      };
+
+      MultiFunctionButton* getMultiFunctionButton() {
+        return button;
       };
 
       void setProfile(Profile* _profile);
@@ -75,10 +83,9 @@ namespace bluepadhub {
 
       Profile* profile = nullptr;
       StatusIndicator* statusIndicator = nullptr;
+      MultiFunctionButton *button = nullptr;
       DeepSleep* deepSleep = nullptr;
   };
 }
 
 extern bluepadhub::BluepadHub BluepadHub;  
-
-#endif

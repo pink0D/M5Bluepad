@@ -7,8 +7,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _CONTROL_PROFILE_H_
-#define _CONTROL_PROFILE_H_
+#pragma once
 
 #include <stddef.h>
 #include <stdint.h>
@@ -30,11 +29,12 @@ typedef Controller BluepadController;
 namespace bluepadhub {
 
   enum class BluepadControllerButton {NullButton, 
-      DpadUp, DpadDown, DpadLeft, DpadRight, 
-      L1, R1, L3, R3, 
-      Square, Triangle, Cross, Circle};
+      DPadUp, DPadDown, DPadLeft, DPadRight, 
+      L1, R1, L2, R2, L3, R3, 
+      Square, Triangle, Cross, Circle,
+      Share, Options};
 
-  enum class BluepadControllerInput {NullInput, L2, R2, LeftStickX, LeftStickY, RightStickX, RightStickY};
+  enum class BluepadControllerInput {NullInput, LeftTrigger, RightTrigger, LeftStickX, LeftStickY, RightStickX, RightStickY};
 
   struct ConfigParams { 
 
@@ -60,6 +60,7 @@ namespace bluepadhub {
 
     bool forgetBluetoothDevices = false;    // reset BT pairing on every startup
     bool enablePairingAfterStartup = false; // go to pairing mode after every startup
+    bool rebootAfterControllerDisconnect = false; // reboots ESP32 after controller disconnect to fix some chip's reconnect issues
   };  
   
   class Profile : public ConfigParams {
@@ -71,6 +72,7 @@ namespace bluepadhub {
       virtual void afterSetup() {};   
       virtual void update() {};
       virtual void processBluepadController(BluepadController *ctl) {};
+      virtual void afterProcessBluepadController() {};
       virtual void failsafe() {};
       virtual void processButtonClick() {};
       virtual void processButtonEvent(MultiFunctionButton::EventType eventType, MultiFunctionButton::ButtonState buttonState);
@@ -96,5 +98,3 @@ namespace bluepadhub {
   };
 
 }
-
-#endif

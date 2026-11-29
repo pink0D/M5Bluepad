@@ -7,8 +7,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _SERVO_PWM_H_
-#define _SERVO_PWM_H_
+#pragma once
 
 #include <ESP32Servo.h>
 #include "GenericServo.h"
@@ -18,7 +17,7 @@ namespace bluepadhub {
     class ServoPWM : public GenericServo, private Servo, private GenericServoController {
 
         public:
-            ServoPWM() {};
+            ServoPWM() = default;
             ServoPWM(int pwm_pin) {
                 this->pwm_pin = pwm_pin;
             };
@@ -33,11 +32,11 @@ namespace bluepadhub {
             };
 
         private:
-            virtual void outputServoPulse(int channel, uint16_t pulse);  
+            virtual void outputServoPulse(int channel, uint16_t pulse);
+            virtual void updateServoPulseRange(); 
+
             int pwm_pin = 0;      
     };
 }
 
 typedef bluepadhub::ServoPWM GeekServo;
-
-#endif

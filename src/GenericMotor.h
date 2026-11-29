@@ -7,17 +7,27 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 //
 
-#ifndef _GENERIC_MOTOR_H_
-#define _GENERIC_MOTOR_H_
+#pragma once
 
 #include <Arduino.h>
 #include "OutputFilter.h"
+
+#define MOTOR_1 0
+#define MOTOR_2 1
+
+#define MOTOR_A 0
+#define MOTOR_B 1
+#define MOTOR_C 2
+#define MOTOR_D 3
+#define MOTOR_E 4
+#define MOTOR_F 5
 
 namespace bluepadhub {
 
     class GenericMotorController {
         public:
-            GenericMotorController() {};
+            GenericMotorController() = default;
+            virtual ~GenericMotorController() = default;
 
             virtual void outputMotorSpeed(int channel, float normalized_speed) {};
 
@@ -29,7 +39,7 @@ namespace bluepadhub {
     class GenericMotor : public bluepadhub::OutputFilter {
 
         public:
-            GenericMotor() {};
+            GenericMotor() = default;
 
             void setController(GenericMotorController* _controller, int _channel);
             
@@ -47,5 +57,3 @@ namespace bluepadhub {
     };
 
 }
-
-#endif
