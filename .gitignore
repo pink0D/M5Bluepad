@@ -1,4 +1,6 @@
 .vscode/*
 secrets.h
 secrets1.h
+wifi_secrets.h
+wifi_secrets1.h
 .rest

@@ -25,6 +25,8 @@ namespace bluepadhub::web {
             void setDefaultHostname(std::string hostname);
             void setDefaultSSID(std::string ssid);
 
+            void addNetwork(std::string ssid, std::string password);
+
             // canCreateAP - start an access point when no network is available
             // startMDNS   - advertise hostname.local for the web interface; pass false for
             //               outbound-only connections (e.g. Telegram notification on deep-sleep

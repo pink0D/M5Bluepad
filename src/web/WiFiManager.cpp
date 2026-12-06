@@ -17,12 +17,12 @@
 
 #include <ESPmDNS.h>
 
-#if __has_include("secrets.h")
+#if __has_include("wifi_secrets.h")
 
 #define WIFI_DEBUG
 
 // WiFi credentials for debug are set in secrets.h
-#include "secrets.h"
+#include "wifi_secrets.h"
 
 #endif
 
@@ -35,6 +35,13 @@ namespace bluepadhub::web {
 
     void WiFiManager::setDefaultSSID(std::string ssid) {
         this->defaultSSID = ssid.substr(0, 16);
+    }
+
+    void WiFiManager::addNetwork(std::string ssid, std::string password) {
+        WiFiNetwork network;
+        network.ssid = ssid;
+        network.password = password;
+        networks.push_back(network);
     }
 
     bool WiFiManager::connect(bool canCreateAP, bool startMDNS) {
@@ -50,10 +57,7 @@ namespace bluepadhub::web {
 
         // add debug network
         #ifdef WIFI_DEBUG    
-            WiFiNetwork network;
-            network.ssid = WIFI_SSID;
-            network.password = WIFI_PASSWORD;
-            networks.push_back(network);            
+            addNetwork(WIFI_SSID, WIFI_PASSWORD);            
         #endif
 
         WiFi.setHostname(hostname.c_str());
