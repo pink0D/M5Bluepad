@@ -79,6 +79,7 @@ namespace bluepadhub {
 
       long time_controller_update = 0;
       long time_idle_wait = 0;
+      long time_fault_wait = 0;
       bool idle_timeout_handled = false;
 
       Profile* profile = nullptr;

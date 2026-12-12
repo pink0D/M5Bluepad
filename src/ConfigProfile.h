@@ -54,6 +54,7 @@ namespace bluepadhub {
 
     bool controllerAutoDisconnect = true;   // drop BT connection after idle timeout
     long controllerTimeout = 500;           // stop motors when no data from controller is received (possibly out of range)
+    long faultTimeout = 1000;               // stop motors for a short period if fault state was detected
     long idleTimeout       = 300000;        // power off when there's no input/output
     long deepSleepTimeout  = 30*60000;      // deep sleep timer wakeup
     long deepSleepTaskMaxDuration = 60000;  // max duration for executing task in deep sleep mode

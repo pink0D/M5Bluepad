@@ -125,16 +125,25 @@ namespace bluepadhub {
 
     }
 
+    // check low battery state
+    bool lowBattery = profile->isLowBatteryState();
+
     // check fault state
-    if (profile->isFaultState()) {  
-         
-      statusIndicator->setErrorStatus();  
+    if (profile->isFaultState()) {
+      time_fault_wait = time_now + profile->faultTimeout * 1000;
+    }
+
+    if (time_now < time_fault_wait) {  
+
+      profile->failsafe();
+      statusIndicator->setErrorStatus();       
+      return; // no controller processing in fault state
+
     } else {
       statusIndicator->clearErrorStatus();
     }
 
-    // check low battery state
-    if (profile->isLowBatteryState()) {
+    if (lowBattery) {
       
       profile->failsafe();
       statusIndicator->setWarningStatus();  
