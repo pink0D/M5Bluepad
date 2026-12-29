@@ -10,7 +10,7 @@
 #pragma once
 
 #include <Arduino.h>
-#include <Adafruit_NeoPixel.h>
+#include <esp32-hal-rmt.h>
 
 #include "BluepadHub.h"
 
@@ -30,10 +30,15 @@ namespace bluepadhub {
       void setBrightness(uint8_t _ledBrightness);
 
     private:
-      Adafruit_NeoPixel *pixels = nullptr;
       void setLedColor(unsigned long color);
+      void setLedColor(uint8_t r, uint8_t g, uint8_t b);
+
+      void encodeByte(uint8_t val, int& index);
 
       uint8_t ledBrightness = 255;
-  };  
+
+      rmt_obj_t* rmt_send = NULL;
+      rmt_data_t led_data[24]; // 24 bits for 1 LED
+};  
   
 }

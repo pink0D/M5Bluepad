@@ -10,40 +10,67 @@
 #include "NeoPixelStatusIndicator.h"
 #include "BluepadHub.h"
 
-#include <Adafruit_NeoPixel.h>
-
 namespace bluepadhub {
 
   void NeoPixelStatusIndicator::begin(int16_t pin, bool setBluepadHubStatusIndicator) {
 
-    pixels = new Adafruit_NeoPixel(1, pin, NEO_GRB + NEO_KHZ800);
-    pixels->begin();
-    pixels->setBrightness(ledBrightness);
+    rmt_send = rmtInit(pin, RMT_TX_MODE, RMT_MEM_64);
+    rmtSetTick(rmt_send, 100); // 1 tick = 100ns
 
     StatusIndicator::begin(setBluepadHubStatusIndicator);
   }
 
   void NeoPixelStatusIndicator::setBrightness(uint8_t _ledBrightness) {
     ledBrightness = _ledBrightness;
-    
-    if (pixels != nullptr)
-      pixels->setBrightness(ledBrightness);
   }
 
   void NeoPixelStatusIndicator::clear() {
     setLedColor(0);
   }
 
-  void NeoPixelStatusIndicator::setLedColor(unsigned long color) {
-    
-    pixels->clear();
-    
-    if (statusPattern == StatusPattern::PowerOff)
-      pixels->setPixelColor(0, 0);
-    else
-      pixels->setPixelColor(0, color);
+  void NeoPixelStatusIndicator::encodeByte(uint8_t val, int& index) {
+    for (int bit = 7; bit >= 0; bit--) {
+      if (val & (1 << bit)) {
+        led_data[index].level0 = 1;
+        led_data[index].duration0 = 8; // 800ns HIGH
+        led_data[index].level1 = 0;
+        led_data[index].duration1 = 5; // 500ns LOW
+      } else {
+        led_data[index].level0 = 1;
+        led_data[index].duration0 = 4; // 400ns HIGH
+        led_data[index].level1 = 0;
+        led_data[index].duration1 = 8; // 800ns LOW
+      }
+      index++;
+    }
+  }
 
-    pixels->show();
+  void NeoPixelStatusIndicator::setLedColor(unsigned long color) {
+
+    uint8_t r = (color >> 16) & 0xFF;
+    uint8_t g = (color >> 8)  & 0xFF;
+    uint8_t b = color & 0xFF;
+
+    setLedColor(r, g, b);
+  }
+
+  void NeoPixelStatusIndicator::setLedColor(uint8_t r, uint8_t g, uint8_t b) {  
+      
+    if (statusPattern == StatusPattern::PowerOff) {
+      r = g = b = 0;
+    }
+
+    uint8_t scaledR = (r * ledBrightness) / 255;
+    uint8_t scaledG = (g * ledBrightness) / 255;
+    uint8_t scaledB = (b * ledBrightness) / 255;    
+
+    int idx = 0;
+    encodeByte(scaledG, idx); // Green first
+    encodeByte(scaledR, idx); // Red second
+    encodeByte(scaledB, idx); // Blue third
+
+    rmtWriteBlocking(rmt_send, led_data, 24);
+    delayMicroseconds(60); // Latch signal
   }
 
   void NeoPixelStatusIndicator::showStatusPattern() {
